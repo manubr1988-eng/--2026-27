@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<title>Professional School Pamphlet</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background:#d1d9e6; /* ಬ್ರೌಸರ್ ಹಿನ್ನೆಲೆ ಬಣ್ಣ */
+}
+
+/* PAGE */
+#page{
+  width:210mm;
+  min-height:297mm;
+  margin:20px auto;
+  padding:25px;
+  box-sizing:border-box;
+  /* ಪಾಂಪ್ಲೆಟ್ ಒಳಗಿನ ಬ್ಯಾಕ್‌ಗ್ರೌಂಡ್ ಕಲರ್ */
+  background: #fdfdfd linear-gradient(135deg, #e8f5e9 0%, #ffffff 50%, #e3f2fd 100%);
+  border:12px solid #1b5e20;
+  border-radius:25px;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 0 30px rgba(0,0,0,0.2);
+}
+
+/* LOGO */
+.logo{
+  text-align:center;
+  margin-bottom:10px;
+}
+.logo img{
+  width:110px;
+  height:110px;
+  object-fit: cover;
+  border-radius:50%;
+  border: 4px solid #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* HEADER CARD */
+.header-card {
+  background: linear-gradient(to right, #1b5e20, #2e7d32);
+  color: #fff;
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.header {
+  font-size: 50px;
+  font-weight: 900;
+  margin: 0;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.sub-wrapper {
+  text-align: center;
+  margin: -15px 0 25px 0;
+}
+
+.sub-card {
+  background: #ffc107;
+  color: #000;
+  display: inline-block;
+  padding: 8px 35px;
+  border-radius: 50px;
+  font-size: 26px;
+  font-weight: bold;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border: 3px solid #fff;
+}
+
+/* LIST AREA - 22 POINTS IN 2 COLUMNS */
+#list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin-bottom: 25px;
+}
+
+li {
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: 600;
+  border-left: 5px solid #2e7d32;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* FOOTER CARD STYLE */
+.footer-card {
+  background: #ffffff;
+  border: 3px solid #1b5e20;
+  border-radius: 20px;
+  padding: 15px;
+  text-align: center;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.footer-item {
+  flex: 1;
+  font-size: 20px;
+  font-weight: bold;
+  color: #1b5e20;
+}
+
+.footer-divider {
+  width: 2px;
+  height: 50px;
+  background: #1b5e20;
+  opacity: 0.3;
+}
+
+/* CONTROLS */
+.controls {
+  text-align: center;
+  padding: 15px;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.file-label, .btn-print, .btn-add {
+  padding: 10px 20px;
+  margin: 5px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  display: inline-block;
+  color: white;
+  text-decoration: none;
+}
+
+.btn-add { background: #007bff; }
+.btn-photo { background: #e91e63; }
+.btn-bg { background: #673ab7; }
+.btn-print { background: #28a745; }
+
+input[type="file"] { display: none; }
+
+@media print {
+  .controls { display: none; }
+  body { background: none; }
+  #page { margin: 0; border: 12px solid #1b5e20 !important; -webkit-print-color-adjust: exact; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="controls">
+  <button class="btn-add" onclick="addPoint()">➕ ಹೊಸ ಕಾಲಂ ಸೇರಿಸಿ</button>
+  <label class="file-label btn-photo">📸 ಲೋಗೋ ಬದಲಿಸಿ <input type="file" onchange="changeLogo(event)"></label>
+  <label class="file-label btn-bg">🖼️ ಬ್ಯಾಗ್ರೌಂಡ್ ಚಿತ್ರ <input type="file" onchange="loadBG(event)"></label>
+  <button class="btn-print" onclick="window.print()">🖨️ ಪ್ರಿಂಟ್ ಮಾಡಿ</button>
+</div>
+
+<div id="page">
+
+  <div class="logo">
+    <img id="logoImg" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg485X5AItdWz58R0DFfodQeu8T0akONdQ2aEzPYggkHzo98lUNtZRhqNkoY0_jYnaAf3QqpOPDLcao82Go__hhKpydCJ4swUofkKhqpVhr-9SVTKjlvOerZyug0XYMXgTrlDVqrt8N_xLt9_R1pGBzd_3-UtakTxOSZrgBOspsEcjoMvx9Yz9DjVREVbA/w400-h381/Gemini_Generated_Image_2qtpa92qtpa92qtp.png">
+  </div>
+
+  <div class="header-card">
+    <div class="header" contenteditable="true"> ನಿಮ್ಮ ಶಾಲೆಯ ಹೆಸರನ್ನು ಇಲ್ಲಿ  ಟೈಪ್‌ ಮಾಡಿ</div>
+  </div>
+
+  <div class="sub-wrapper">
+    <div class="sub-card" contenteditable="true">Admission Open 2026-27</div>
+  </div>
+
+  <ul id="list">
+    <li><span class="icon">🎓</span><span class="text" contenteditable="true">ಉಚಿತ ಪ್ರವೇಶ</span></li>
+    <li><span class="icon">📘</span><span class="text" contenteditable="true">English & Kannada Medium</span></li>
+    <li><span class="icon">👨‍🏫</span><span class="text" contenteditable="true">ಅನುಭವಿಗಳಾದ ಶಿಕ್ಷಕರು</span></li>
+    <li><span class="icon">🏫</span><span class="text" contenteditable="true">ಗುಣಮಟ್ಟದ ಶಿಕ್ಷಣ</span></li>
+    <li><span class="icon">💰</span><span class="text" contenteditable="true">ಶುಲ್ಕ ಇಲ್ಲ</span></li>
+    <li><span class="icon">📰</span><span class="text" contenteditable="true">ಗ್ರಂಥಾಲಯ ಸೇವೆ</span></li>
+    <li><span class="icon">🚻</span><span class="text" contenteditable="true">ಉತ್ತಮ ಸೌಲಭ್ಯಗಳು</span></li>
+    <li><span class="icon">💻</span><span class="text" contenteditable="true">ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ</span></li>
+    <li><span class="icon">📚</span><span class="text" contenteditable="true">ಉಚಿತ ಪುಸ್ತಕಗಳು</span></li>
+    <li><span class="icon">🍛</span><span class="text" contenteditable="true">ಮಧ್ಯಾಹ್ನ ಊಟ</span></li>
+    <li><span class="icon">🥛</span><span class="text" contenteditable="true">ಹಾಲು</span></li>
+    <li><span class="icon">🥚</span><span class="text" contenteditable="true">ಮೊಟ್ಟೆ / ಹಣ್ಣು</span></li>
+    <li><span class="icon">🏆</span><span class="text" contenteditable="true">ಪ್ರತಿಭಾ ಅಭಿವೃದ್ಧಿ</span></li>
+    <li><span class="icon">⚽</span><span class="text" contenteditable="true">ಕ್ರೀಡೆ</span></li>
+    <li><span class="icon">📊</span><span class="text" contenteditable="true">ಗಣಿತ ಸ್ಪರ್ಧೆಗಳು</span></li>
+    <li><span class="icon">🎭</span><span class="text" contenteditable="true">ಸಾಂಸ್ಕೃತಿಕ ಕಾರ್ಯಕ್ರಮ</span></li>
+    <li><span class="icon">🧠</span><span class="text" contenteditable="true">ವಿಶೇಷ ತರಬೇತಿ</span></li>
+    <li><span class="icon">🎁</span><span class="text" contenteditable="true">ಸಹಾಯಧನ</span></li>
+    <li><span class="icon">🚌</span><span class="text" contenteditable="true">School Tour</span></li>
+    <li><span class="icon">🎒</span><span class="text" contenteditable="true">ಉಚಿತ ಬ್ಯಾಗ್</span></li>
+    <li><span class="icon">🏳️</span><span class="text" contenteditable="true">ವಿಶೇಷ ಸೌಲಭ್ಯಗಳು</span></li>
+    <li><span class="icon">♿</span><span class="text" contenteditable="true">ವಿಕಲಚೇತನರಿಗೆ ಸಹಾಯ</span></li>
+  </ul>
+
+  <div class="footer-card">
+    <div class="footer-item" contenteditable="true">
+      📞 ಸಂಪರ್ಕಿಸಿ: <br> 998096.......
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-item" contenteditable="true">
+      📍 ವಿಳಾಸ: <br> ನಿಮ್ಮ ಶಾಲೆಯ ವಿಳಾಸ ಬರೆಯಿರಿ
+ಇನ್ನು ಸಿದ್ದಪಡಿಸಿದ್ದವರು ಮನೋಹರ ಕೆ.ಜಿ.ಎಫ್
+    </div>
+  </div>
+
+</div>
+
+<script>
+function addPoint() {
+  const list = document.getElementById("list");
+  const li = document.createElement("li");
+  li.innerHTML = '<span class="icon">✅</span><span class="text" contenteditable="true">ಹೊಸ ಅಂಶ</span>';
+  list.appendChild(li);
+}
+
+function changeLogo(event) {
+  let reader = new FileReader();
+  reader.onload = function(){ document.getElementById("logoImg").src = reader.result; }
+  if(event.target.files[0]) reader.readAsDataURL(event.target.files[0]);
+}
+
+function loadBG(event) {
+  let reader = new FileReader();
+  reader.onload = function(){
+    document.getElementById("page").style.backgroundImage = "url('" + reader.result + "')";
+  }
+  if(event.target.files[0]) reader.readAsDataURL(event.target.files[0]);
+}
+</script>
+
+</body>
+</html>
